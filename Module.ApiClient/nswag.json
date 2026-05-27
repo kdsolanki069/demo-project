@@ -1,0 +1,44 @@
+{
+  "runtime": "Net80",
+  "documentGenerator": {
+    "fromDocument": {
+      "url": "../openapi/module-api.json",
+      "output": null,
+      "newLineBehavior": "Auto"
+    }
+  },
+  "codeGenerators": {
+    "openApiToCSharpClient": {
+      "className": "ModuleApiClient",
+      "namespace": "Module.ApiClient.Generated",
+      "output": "Generated/ModuleApiClient.g.cs",
+      "operationGenerationMode": "SingleClientFromOperationId",
+      "generateClientClasses": true,
+      "generateClientInterfaces": true,
+      "generateDtoTypes": true,
+      "injectHttpClient": true,
+      "disposeHttpClient": false,
+      "useBaseUrl": false,
+      "generateBaseUrlProperty": false,
+      "generateOptionalParameters": true,
+      "generateSyncMethods": false,
+      "exposeJsonSerializerSettings": true,
+      "clientClassAccessModifier": "public",
+      "typeAccessModifier": "public",
+      "jsonLibrary": "SystemTextJson",
+      "dateTimeType": "System.DateTimeOffset",
+      "generateDataAnnotations": true,
+      "generateDefaultValues": true,
+      "generateNullableReferenceTypes": true,
+      "generateOptionalPropertiesAsNullable": true,
+      "responseClass": "ApiResponse",
+      "exceptionClass": "GeneratedApiException",
+      "wrapDtoExceptions": true,
+      "generateExceptionClasses": true,
+      "additionalNamespaceUsages": [
+        "System.Text.Json.Serialization"
+      ],
+      "templateDirectory": null
+    }
+  }
+}

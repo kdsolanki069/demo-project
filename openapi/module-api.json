@@ -1,0 +1,709 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Module API",
+    "description": "Part 1 API for OpenAPI and C# client generation.",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/minimal/orders": {
+      "get": {
+        "tags": [
+          "Module.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null"
+        ],
+        "summary": "Gets all orders from the Minimal API endpoint.",
+        "description": "Minimal API endpoint that returns the same repository-backed dummy order list as the controller.",
+        "operationId": "GetOrdersMinimal",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },    
+    "/api/orders": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Gets all orders from the module list.",
+        "operationId": "GetOrders",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderResponse"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Creates a new order.",
+        "operationId": "CreateOrder",
+        "requestBody": {
+          "description": "Order information with nested details.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Gets a single order by id.",
+        "operationId": "GetOrderById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Order id.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Replaces an existing order.",
+        "operationId": "ReplaceOrder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Order id.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Replacement order data.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Updates selected fields on an existing order.",
+        "operationId": "UpdateOrder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Order id.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Partial order data.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchOrderRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchOrderRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchOrderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Orders"
+        ],
+        "summary": "Deletes an existing order.",
+        "operationId": "DeleteOrder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Order id.",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteOrderResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CreateOrderRequest": {
+        "type": "object",
+        "properties": {
+          "customerName": {
+            "type": "string",
+            "description": "Friendly customer reference."
+          },
+          "details": {
+            "$ref": "#/components/schemas/OrderFulfillmentDetails"
+          },
+          "domainMetadata": {
+            "$ref": "#/components/schemas/ProductCatalogReferenceGenericEnvelope"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request used by the MVC controller to create an order."
+      },
+      "DeleteOrderResponse": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "Deleted order id.",
+            "format": "int32"
+          },
+          "message": {
+            "type": "string",
+            "description": "Human-readable delete result."
+          },
+          "deleted": {
+            "type": "boolean",
+            "description": "Indicates whether the order was deleted."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response returned after an order is deleted."
+      },
+      "OrderFulfillmentDetails": {
+        "type": "object",
+        "properties": {
+          "priority": {
+            "type": "integer",
+            "description": "Business priority with an explicit non-default value.",
+            "format": "int32"
+          },
+          "shippingAddress": {
+            "$ref": "#/components/schemas/ShippingAddress"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Nested details for an order request."
+      },
+      "OrderResponse": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "integer",
+            "description": "Server order id.",
+            "format": "int32"
+          },
+          "status": {
+            "type": "string",
+            "description": "Current order status."
+          },
+          "summary": {
+            "$ref": "#/components/schemas/OrderSummary"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response returned after an order is created."
+      },
+      "OrderSummary": {
+        "type": "object",
+        "properties": {
+          "customerName": {
+            "type": "string",
+            "description": "Customer echoed from the request."
+          },
+          "shipping": {
+            "$ref": "#/components/schemas/ShippingAddressGenericEnvelope"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Nested summary for the order response."
+      },
+      "PatchOrderRequest": {
+        "type": "object",
+        "properties": {
+          "customerName": {
+            "type": "string",
+            "description": "Optional customer reference.",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "description": "Optional order status.",
+            "nullable": true
+          },
+          "details": {
+            "$ref": "#/components/schemas/OrderFulfillmentDetails"
+          },
+          "domainMetadata": {
+            "$ref": "#/components/schemas/ProductCatalogReferenceGenericEnvelope"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request used to partially update an existing order."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "title": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "instance": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": { }
+      },
+      "ProductCatalogReference": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "integer",
+            "description": "Business identifier with an explicit non-default value.",
+            "format": "int32"
+          },
+          "label": {
+            "type": "string",
+            "description": "Domain label with an explicit non-default value."
+          }
+        },
+        "additionalProperties": false,
+        "description": "A model intentionally placed in a long namespace to verify client namespace flattening."
+      },
+      "ProductCatalogReferenceGenericEnvelope": {
+        "type": "object",
+        "properties": {
+          "correlationId": {
+            "type": "string",
+            "description": "Correlation id returned with the wrapped payload."
+          },
+          "value": {
+            "$ref": "#/components/schemas/ProductCatalogReference"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Generic envelope used to prove the API can describe both class and record payloads."
+      },
+      "QuotePricingOptions": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "Currency code."
+          },
+          "expedited": {
+            "type": "boolean",
+            "description": "Whether expedited handling should be priced."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Quote options nested under the quote request."
+      },
+      "QuoteRequest": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "SKU or service code to price."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Quantity to quote.",
+            "format": "int32"
+          },
+          "options": {
+            "$ref": "#/components/schemas/QuotePricingOptions"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request used by the Minimal API quote preview endpoint."
+      },
+      "QuoteResponse": {
+        "type": "object",
+        "properties": {
+          "quoteId": {
+            "type": "string",
+            "description": "Quote identifier."
+          },
+          "total": {
+            "type": "number",
+            "description": "Calculated total.",
+            "format": "double"
+          },
+          "selectedOption": {
+            "$ref": "#/components/schemas/SelectedQuoteOptionGenericEnvelope"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Quote preview response returned by the Minimal API endpoint."
+      },
+      "SelectedQuoteOption": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "description": "Currency used for the quote."
+          },
+          "serviceLevel": {
+            "type": "string",
+            "description": "Service level applied to the quote."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Nested option response."
+      },
+      "SelectedQuoteOptionGenericEnvelope": {
+        "type": "object",
+        "properties": {
+          "correlationId": {
+            "type": "string",
+            "description": "Correlation id returned with the wrapped payload."
+          },
+          "value": {
+            "$ref": "#/components/schemas/SelectedQuoteOption"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Generic envelope used to prove the API can describe both class and record payloads."
+      },
+      "ShippingAddress": {
+        "type": "object",
+        "properties": {
+          "line1": {
+            "type": "string",
+            "description": "Street address."
+          },
+          "city": {
+            "type": "string",
+            "description": "Destination city."
+          },
+          "country": {
+            "type": "string",
+            "description": "Destination country."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Nested address model."
+      },
+      "ShippingAddressGenericEnvelope": {
+        "type": "object",
+        "properties": {
+          "correlationId": {
+            "type": "string",
+            "description": "Correlation id returned with the wrapped payload."
+          },
+          "value": {
+            "$ref": "#/components/schemas/ShippingAddress"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Generic envelope used to prove the API can describe both class and record payloads."
+      },
+      "UpdateOrderRequest": {
+        "type": "object",
+        "properties": {
+          "customerName": {
+            "type": "string",
+            "description": "Friendly customer reference."
+          },
+          "status": {
+            "type": "string",
+            "description": "Current order status."
+          },
+          "details": {
+            "$ref": "#/components/schemas/OrderFulfillmentDetails"
+          },
+          "domainMetadata": {
+            "$ref": "#/components/schemas/ProductCatalogReferenceGenericEnvelope"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Request used to replace an existing order."
+      }
+    }
+  }
+}
